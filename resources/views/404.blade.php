@@ -3,7 +3,6 @@
 @section('title', '404 - Halaman Tidak Ditemukan')
 
 @section('content')
-    <!-- 404 Error Text -->
     <div class="text-center">
         <div class="error mx-auto" data-text="404">404</div>
         <p class="lead text-gray-800 mb-5">Halaman Tidak Ditemukan</p>
@@ -15,7 +14,6 @@
 @endsection
 
 @push('styles')
-    <!-- Optional: tambahan styling jika diperlukan, tapi style .error sudah ada di sb-admin-2.min.css -->
     <style>
         .error {
             color: #5a5c69;

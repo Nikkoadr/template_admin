@@ -3,7 +3,6 @@
 @section('title', 'User Detail')
 
 @section('content')
-    <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0 text-gray-800">User Detail</h1>
         <div>
@@ -16,7 +15,6 @@
         </div>
     </div>
 
-    <!-- User Info Card -->
     <div class="card shadow mb-4">
         <div class="card-header py-3">
             <h6 class="m-0 font-weight-bold text-primary">Profile Information</h6>
@@ -63,7 +61,6 @@
         </div>
     </div>
 
-    <!-- Additional Info (optional) -->
     <div class="card shadow mb-4">
         <div class="card-header py-3">
             <h6 class="m-0 font-weight-bold text-primary">Activity</h6>

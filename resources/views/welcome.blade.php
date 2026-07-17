@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.ico') }}" />
     <title>Welcome | AdminKit</title>
-    <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -37,7 +36,6 @@
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 antialiased flex flex-col min-h-screen">
 
-    <!-- ====== HEADER / NAVBAR ====== -->
     <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
@@ -47,30 +45,27 @@
                     <span class="font-bold text-xl text-primary-600 dark:text-primary-400">AdminKit</span>
                 </div>
 
-                <!-- Right side: nav links + toggle -->
                 <div class="flex items-center gap-3">
-                    <!-- Dark/Light Toggle -->
                     <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle theme">
                         <svg id="themeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                         </svg>
                     </button>
 
-                    <!-- Auth Links -->
                     @if (Route::has('login'))
                         @auth
                             <a href="{{ url('/dashboard') }}" 
-                               class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition">
+                            class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition">
                                 Dashboard
                             </a>
                         @else
                             <a href="{{ route('login') }}" 
-                               class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition">
+                            class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition">
                                 Log in
                             </a>
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}" 
-                                   class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition">
+                                class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg transition">
                                     Register
                                 </a>
                             @endif
@@ -81,11 +76,8 @@
         </div>
     </header>
 
-    <!-- ====== MAIN CONTENT (flex-1 agar mendorong footer ke bawah) ====== -->
     <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 w-full">
-        <!-- Hero Section -->
         <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-            <!-- Left: Text -->
             <div class="flex-1 text-center lg:text-left">
                 <div class="inline-flex items-center gap-2 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
                     <span class="relative flex h-2 w-2">
@@ -114,7 +106,6 @@
                 </div>
             </div>
 
-            <!-- Right: Illustration / Logo -->
             <div class="flex-1 flex justify-center lg:justify-end">
                 <div class="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-primary-100 to-primary-50 dark:from-primary-900/20 dark:to-gray-800 rounded-2xl shadow-xl flex items-center justify-center p-6">
                     <img src="{{ asset('assets/img/logo.png') }}" alt="Logo" class="max-w-full max-h-full object-contain" />
@@ -123,14 +114,11 @@
         </div>
     </main>
 
-    <!-- ====== FOOTER (selalu di bawah) ====== -->
     <footer class="border-t border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
             &copy; {{ date('Y') }} AdminKit. All rights reserved.
         </div>
     </footer>
-
-    <!-- ====== DARK/LIGHT TOGGLE SCRIPT ====== -->
     <script>
         (function() {
             const toggle = document.getElementById('themeToggle');
